@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calaculator: A JavaScript Project</title>
+  </head>
+  <body>
+    <script>
+      // create div tag element! and set id--> calaculator.
+
+      let div = document.createElement("div");
+      div.setAttribute("id", "calaculator");
+
+      let body = document.querySelector("body");
+      body.prepend(div);
+
+      document.querySelector("body").style.display = "flex";
+      document.querySelector("body").style.justifyContent = "center";
+      div.style.height = "500px";
+      div.style.width = "299px";
+      div.style.border = "10px solid white";
+      div.style.borderRadius = "50px";
+      div.style.boxShadow = "5px 15px 25px 25px";
+      document.querySelector("#calaculator").style.display = "flex";
+      document.querySelector("#calaculator").style.flexDirection = "column";
+      document.querySelector("#calaculator").style.alignItems = "center";
+
+      // create and add input screen! and set id --> screen.
+
+      let input = document.createElement("input");
+      input.setAttribute("id", "screen");
+
+      let calaculator = document.querySelector("#calaculator");
+      calaculator.prepend(input);
+
+      input.style.height = "198px";
+      document.querySelector("#screen").style.width = "295.9px";
+      document.querySelector("#screen").style.border = "none";
+      document.querySelector("#screen").style.borderRadius = "30px";
+      document.querySelector("#screen").style.fontSize = "50px";
+      document.querySelector("#screen").style.fontWeight = "bolder";
+
+      //  create  div for buttons.
+
+      let div_button = document.createElement("div");
+      div_button.setAttribute("id", "buttons");
+
+      document.querySelector("#screen").after(div_button);
+      document.querySelector("#buttons").style.height = "300px";
+      document.querySelector("#buttons").style.width = "300px";
+      document.querySelector("#buttons").style.borderTop = "4px solid grey";
+      document.querySelector("#buttons").style.borderBottomLeftRadius = "30px";
+      document.querySelector("#buttons").style.borderBottomRightRadius = "30px";
+      document.querySelector("#buttons").style.backgroundColor = "white";
+
+      //   create and add button! and set class--> button.
+
+      //   button -->C,0,=,+
+
+      let buttonC = document.createElement("input");
+      buttonC.setAttribute("type", "button");
+      buttonC.setAttribute("id", "Clear_button");
+      buttonC.setAttribute("onclick", "clearDisplay()");
+      buttonC.style.height = "60px";
+      buttonC.style.width = "60px";
+      buttonC.style.borderRadius = "25px";
+      buttonC.style.border = "none";
+      buttonC.style.fontSize = "30px";
+      buttonC.style.fontWeight = "bolder";
+      buttonC.style.backgroundColor = "#FCAEAE";
+      buttonC.style.color = "red";
+      buttonC.style.marginLeft = "15px";
+      buttonC.style.marginTop = "15px";
+
+      let button0 = document.createElement("button");
+      button0.setAttribute("id", "b0");
+      button0.classList.add("button");
+      button0.setAttribute("onclick", "addDisplay('0')");
+      button0.style.height = "60px";
+      button0.style.width = "60px";
+      button0.style.borderRadius = "25px";
+      button0.style.border = "none";
+      button0.style.fontSize = "30px";
+      button0.style.fontWeight = "bolder";
+      button0.style.backgroundColor = "#E0F4FF";
+      button0.style.marginLeft = "10px";
+      button0.style.marginTop = "15px";
+
+      let buttoneql = document.createElement("input");
+      buttoneql.setAttribute("type", "button");
+      buttoneql.setAttribute("id", "equal_button");
+      buttoneql.style.height = "60px";
+      buttoneql.style.width = "60px";
+      buttoneql.style.borderRadius = "25px";
+      buttoneql.style.border = "none";
+      buttoneql.style.fontSize = "30px";
+      buttoneql.style.fontWeight = "bolder";
+      buttoneql.style.backgroundColor = "#8DECB4";
+      buttoneql.style.color = "white";
+      buttoneql.style.marginLeft = "10px";
+      buttoneql.style.marginTop = "15px";
+
+      let buttonplus = document.createElement("button");
+      buttonplus.setAttribute("id", "bplus");
+      buttonplus.classList.add("button");
+      buttonplus.setAttribute("onclick", "addDisplay('+')");
+      buttonplus.style.height = "60px";
+      buttonplus.style.width = "60px";
+      buttonplus.style.borderRadius = "25px";
+      buttonplus.style.border = "none";
+      buttonplus.style.fontSize = "30px";
+      buttonplus.style.fontWeight = "bolder";
+      buttonplus.style.backgroundColor = "#FF9800";
+      buttonplus.style.color = "white";
+      buttonplus.style.marginLeft = "10px";
+      buttonplus.style.marginTop = "15px";
+
+      div_button.prepend(buttonplus);
+      div_button.prepend(buttoneql);
+      div_button.prepend(button0);
+      div_button.prepend(buttonC);
+
+      buttonC.setAttribute("value", "C");
+      document.querySelector("#b0").innerText = "0";
+      buttoneql.setAttribute("value", "=");
+      document.querySelector("#bplus").innerText = "+";
+
+      let br4 = document.createElement("br");
+      buttonplus.after(br4);
+
+      //   button -->1,2,3,-
+
+      let button1 = document.createElement("button");
+      button1.setAttribute("id", "b1");
+      button1.classList.add("button");
+      button1.setAttribute("onclick", "addDisplay('1')");
+      button1.style.height = "60px";
+      button1.style.width = "60px";
+      button1.style.borderRadius = "25px";
+      button1.style.border = "none";
+      button1.style.fontSize = "30px";
+      button1.style.fontWeight = "bolder";
+      button1.style.backgroundColor = "#E0F4FF";
+      button1.style.marginLeft = "15px";
+      button1.style.marginTop = "15px";
+
+      let button2 = document.createElement("button");
+      button2.setAttribute("id", "b2");
+      button2.classList.add("button");
+      button2.setAttribute("onclick", "addDisplay('2')");
+      button2.style.height = "60px";
+      button2.style.width = "60px";
+      button2.style.borderRadius = "25px";
+      button2.style.border = "none";
+      button2.style.fontSize = "30px";
+      button2.style.fontWeight = "bolder";
+      button2.style.backgroundColor = "#E0F4FF";
+      button2.style.marginLeft = "10px";
+      button2.style.marginTop = "15px";
+
+      let button3 = document.createElement("button");
+      button3.setAttribute("id", "b3");
+      button3.classList.add("button");
+      button3.setAttribute("onclick", "addDisplay('3')");
+      button3.style.height = "60px";
+      button3.style.width = "60px";
+      button3.style.borderRadius = "25px";
+      button3.style.border = "none";
+      button3.style.fontSize = "30px";
+      button3.style.fontWeight = "bolder";
+      button3.style.backgroundColor = "#E0F4FF";
+      button3.style.marginLeft = "10px";
+      button3.style.marginTop = "15px";
+
+      let buttonsub = document.createElement("button");
+      buttonsub.setAttribute("id", "bsub");
+      buttonsub.classList.add("button");
+      buttonsub.setAttribute("onclick", "addDisplay('-')");
+      buttonsub.style.height = "60px";
+      buttonsub.style.width = "60px";
+      buttonsub.style.borderRadius = "25px";
+      buttonsub.style.border = "none";
+      buttonsub.style.fontSize = "30px";
+      buttonsub.style.fontWeight = "bolder";
+      buttonsub.style.backgroundColor = "#FF9800";
+      buttonsub.style.color = "white";
+      buttonsub.style.marginLeft = "10px";
+      buttonsub.style.marginTop = "15px";
+
+      div_button.prepend(buttonsub);
+      div_button.prepend(button3);
+      div_button.prepend(button2);
+      div_button.prepend(button1);
+
+      document.querySelector("#b1").innerText = "1";
+      document.querySelector("#b2").innerText = "2";
+      document.querySelector("#b3").innerText = "3";
+      document.querySelector("#bsub").innerText = "-";
+
+      let br3 = document.createElement("br");
+      buttonsub.after(br3);
+
+      //  button--> 4,5,6,x
+
+      let button4 = document.createElement("button");
+      button4.setAttribute("id", "b4");
+      button4.classList.add("button");
+      button4.setAttribute("onclick", "addDisplay('4')");
+      button4.style.height = "60px";
+      button4.style.width = "60px";
+      button4.style.borderRadius = "25px";
+      button4.style.border = "none";
+      button4.style.fontSize = "30px";
+      button4.style.fontWeight = "bolder";
+      button4.style.backgroundColor = "#E0F4FF";
+      button4.style.marginLeft = "15px";
+      button4.style.marginTop = "15px";
+
+      let button5 = document.createElement("button");
+      button5.setAttribute("id", "b5");
+      button5.classList.add("button");
+      button5.setAttribute("onclick", "addDisplay('5')");
+      button5.style.height = "60px";
+      button5.style.width = "60px";
+      button5.style.borderRadius = "25px";
+      button5.style.border = "none";
+      button5.style.fontSize = "30px";
+      button5.style.fontWeight = "bolder";
+      button5.style.backgroundColor = "#E0F4FF";
+      button5.style.marginLeft = "10px";
+      button5.style.marginTop = "15px";
+
+      let button6 = document.createElement("button");
+      button6.setAttribute("id", "b6");
+      button6.classList.add("button");
+      button6.setAttribute("onclick", "addDisplay('6')");
+      button6.style.height = "60px";
+      button6.style.width = "60px";
+      button6.style.borderRadius = "25px";
+      button6.style.border = "none";
+      button6.style.fontSize = "30px";
+      button6.style.fontWeight = "bolder";
+      button6.style.backgroundColor = "#E0F4FF";
+      button6.style.marginLeft = "10px";
+      button6.style.marginTop = "15px";
+
+      let buttonx = document.createElement("button");
+      buttonx.setAttribute("id", "bx");
+      buttonx.classList.add("button");
+      buttonx.setAttribute("onclick", "addDisplay('*')");
+      buttonx.style.height = "60px";
+      buttonx.style.width = "60px";
+      buttonx.style.borderRadius = "25px";
+      buttonx.style.border = "none";
+      buttonx.style.fontSize = "30px";
+      buttonx.style.fontWeight = "bolder";
+      buttonx.style.backgroundColor = "#FF9800";
+      buttonx.style.color = "white";
+      buttonx.style.marginLeft = "10px";
+      buttonx.style.marginTop = "15px";
+
+      div_button.prepend(buttonx);
+      div_button.prepend(button6);
+      div_button.prepend(button5);
+      div_button.prepend(button4);
+
+      document.querySelector("#b4").innerText = "4";
+      document.querySelector("#b5").innerText = "5";
+      document.querySelector("#b6").innerText = "6";
+      document.querySelector("#bx").innerText = "*";
+
+      let br2 = document.createElement("br");
+      buttonx.after(br2);
+
+      //   button -->7,8,9,/
+
+      let button7 = document.createElement("button");
+      button7.setAttribute("id", "b7");
+      button7.classList.add("button");
+      button7.setAttribute("onclick", "addDisplay('7')");
+      button7.style.height = "60px";
+      button7.style.width = "60px";
+      button7.style.borderRadius = "25px";
+      button7.style.border = "none";
+      button7.style.fontSize = "30px";
+      button7.style.fontWeight = "bolder";
+      button7.style.backgroundColor = "#E0F4FF";
+      button7.style.marginLeft = "15px";
+      button7.style.marginTop = "5px";
+
+      let button8 = document.createElement("button");
+      button8.setAttribute("id", "b8");
+      button8.classList.add("button");
+      button8.setAttribute("onclick", "addDisplay('8')");
+      button8.style.height = "60px";
+      button8.style.width = "60px";
+      button8.style.borderRadius = "25px";
+      button8.style.border = "none";
+      button8.style.fontSize = "30px";
+      button8.style.fontWeight = "bolder";
+      button8.style.backgroundColor = "#E0F4FF";
+      button8.style.marginLeft = "10px";
+      button8.style.marginTop = "5px";
+
+      let button9 = document.createElement("button");
+      button9.setAttribute("id", "b9");
+      button9.classList.add("button");
+      button9.setAttribute("onclick", "addDisplay('9')");
+      button9.style.height = "60px";
+      button9.style.width = "60px";
+      button9.style.borderRadius = "25px";
+      button9.style.border = "none";
+      button9.style.fontSize = "30px";
+      button9.style.fontWeight = "bolder";
+      button9.style.backgroundColor = "#E0F4FF";
+      button9.style.marginLeft = "10px";
+      button9.style.marginTop = "5px";
+
+      let buttondivi = document.createElement("button");
+      buttondivi.setAttribute("id", "bdivi");
+      buttondivi.classList.add("button");
+      buttondivi.setAttribute("onclick", "addDisplay('/')");
+      buttondivi.style.height = "60px";
+      buttondivi.style.width = "60px";
+      buttondivi.style.borderRadius = "25px";
+      buttondivi.style.border = "none";
+      buttondivi.style.fontSize = "30px";
+      buttondivi.style.fontWeight = "bolder";
+      buttondivi.style.backgroundColor = "#FF9800";
+      buttondivi.style.color = "white";
+      buttondivi.style.marginLeft = "10px";
+      buttondivi.style.marginTop = "5px";
+
+      div_button.prepend(buttondivi);
+      div_button.prepend(button9);
+      div_button.prepend(button8);
+      div_button.prepend(button7);
+
+      document.querySelector("#b7").innerText = "7";
+      document.querySelector("#b8").innerText = "8";
+      document.querySelector("#b9").innerText = "9";
+      document.querySelector("#bdivi").innerText = "/";
+
+      let br1 = document.createElement("br");
+      buttondivi.after(br1);
+
+      //   add logic for working.
+
+      // evaluate expression
+
+      document.querySelector("#equal_button").addEventListener("click", () => {
+        document.querySelector("#screen").value = eval(
+          document.querySelector("#screen").value
+        );
+      });
+
+      // clear screen
+
+      function clearDisplay() {
+        document.querySelector("#screen").value = "";
+      }
+
+      // add display
+
+      function addDisplay(value) {
+        document.querySelector("#screen").value += value;
+      }
+
+      // add toggle button
+
+      let toggle_button = document.createElement("button");
+      div_button.append(toggle_button);
+      toggle_button.innerText = "Dark Mode";
+      toggle_button.style.backgroundColor = "black";
+      toggle_button.style.color = "white";
+      toggle_button.style.marginLeft = "35px";
+      toggle_button.style.marginTop = "1.5px";
+      toggle_button.style.height = "16px";
+      toggle_button.style.width = "230px";
+      toggle_button.style.border = "none";
+
+      toggle_button.setAttribute("onclick", "toggle()");
+      current_mode = "white";
+
+      function toggle() {
+        if (current_mode === "white") {
+          document.querySelector("body").style.backgroundColor = "black";
+          current_mode = "black";
+          div.style.boxShadow = "5px 15px 15px 15px rgb(255 255 255)";
+          document.querySelector("#screen").style.color = "black";
+          document.querySelector("#screen").style.backgroundColor = "#E0F4FF";
+          document.querySelector("#buttons").style.backgroundColor = "black";
+          div.style.border = "10px solid black";
+          toggle_button.innerText = "Light Mode";
+          toggle_button.style.backgroundColor = "white";
+          toggle_button.style.color = "black";
+          toggle_button.style.fontWeight = "bolder";
+
+          document.querySelector("#buttons").style.borderTop =
+            "4px solid black";
+        } else {
+          document.querySelector("body").style.backgroundColor = "white";
+          current_mode = "white";
+          div.style.border = "10px solid white";
+          document.querySelector("#buttons").style.backgroundColor = "white";
+          document.querySelector("#screen").style.backgroundColor = "white";
+          div.style.boxShadow = "5px 15px 15px 15px";
+          toggle_button.style.backgroundColor = "black";
+          toggle_button.style.color = "white";
+          toggle_button.style.fontWeight = "bolder";
+
+          toggle_button.innerText = "Dark Mode";
+        }
+      }
+
+
+
+    </script>
+  </body>
+</html>
